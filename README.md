@@ -14,28 +14,31 @@ makes an api request and store the returned value into a database
 having a worker call the api and then a worker put it in a database
 
 # Acceptance criteria 
-- For the gateway to work all I need is a response that the worker received it so 202 response
-- For the api call to work i need to get a 200 showing the pokemon is valid
-- for the data to appear in the database after getting the api response
+- responsd 202 if request was put into queue. 
+worker will try to process request. if it failed to make request return 404, if failed to find pokemon return 
+402, if failed to upload to database 401 and if everything completed return string saying pokemon uploaded 
 
 # API Contracts
-- /pokemon/{name}  
+- GET /pokemon/{name}  
+- GET /pokemon
 
 request body just takes in a name at the api endpoint. the response will be a json object
 and status code will be 404 for could not connect to worker and 202 for worker connected. 
 
 # Data and job lifecycle 
-- I store data about a pokemon just the name and element type.
-- A worker updates the status of the job. When a user makes a request it gets put into a queue with a job id
-and a status unclaimed. Then once a worker gets the job what happens next is the status changes to running. 
-The next status change happens once the data has successfully been commited to the database and then the worker will log it as completed
-if it fails at any point in time it will be logged as a failed status and retried later on.
+- I store data about a pokemon just the name.
+- When a user makes a request it gets put into a queue with an unclaimed status. 
+once a worker gets the job, it gets deleted from the queue, what happens next is the status changes to running. 
+The next status change happens once the data has successfully been commited to the 
+database and then the worker will log it as completed
+if it fails at any point in time it will be logged as a failed status.
+404 for pokemon not found, 302 for failed to upload to database and 301 for timeout 
 
 # Failure Behavior
 - The client gets an error message but there will be no recovery for when something fails for now
 
-# Implementation milestones 
-- Create api gateway
+# Implementation milestones
+- Create api gateway GET /pokemon and GET /pokemon/{name}
 - create queue
 - create worker
 - complete api request
