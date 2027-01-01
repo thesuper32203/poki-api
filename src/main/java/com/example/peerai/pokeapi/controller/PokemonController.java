@@ -14,7 +14,7 @@ public class PokemonController {
     @GetMapping("/{name}")
     private ResponseEntity<PokemonModel> findPokemon(@PathVariable String name){
 
-        PokemonModel pokemonModel = new PokemonModel(1L, name);
+        PokemonModel pokemonModel = new PokemonModel(1L, "fail");
         return ResponseEntity.ok(pokemonModel);
 
     }
