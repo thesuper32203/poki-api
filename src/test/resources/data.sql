@@ -1,0 +1,1 @@
+INSERT INTO pokemon_names (ID, NAME) VALUES (1, 'Pikachu');

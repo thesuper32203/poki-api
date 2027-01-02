@@ -31,7 +31,6 @@ public class PokemonControllerTest {
         Assertions.assertNotNull(response);
         assertThat(response.getName()).isEqualTo("Pikachu");
         assertThat(response.getId()).isEqualTo(1);
-
     }
 
 }

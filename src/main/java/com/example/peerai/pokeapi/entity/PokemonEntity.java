@@ -1,8 +1,11 @@
 package com.example.peerai.pokeapi.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 
-@Entity(name = "pokemon_names")
+@Entity
+@Table(name = "pokemon_names")
+@Data
 public class PokemonEntity {
 
     @Id
